@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us – Axentive Groups</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0b0b0b;
+    color: #fff;
+    margin: 0;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #0d0d0d;
+    padding: 18px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: 0.3s ease-in-out;
+}
+.navbar.scrolled {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 10px 30px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 10px rgba(255, 153, 0, 0.4);
+}
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(45deg, #ff6600, #ffcc00);
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+.navbar-brand span {
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+}
+.nav-link {
+    color: #ffffff !important;
+    font-size: 17px;
+    position: relative;
+    margin-right: 12px;
+}
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(45deg, #ff6600, #ffcc00);
+    transition: 0.3s ease;
+    transform: translateX(-50%);
+}
+.nav-link:hover::after {
+    width: 70%;
+}
+.nav-link:hover {
+    color: #ffcc00 !important;
+}
+.active-page {
+    color: #ffcc00 !important;
+}
+.active-page::after {
+    width: 100% !important;
+}
+
+/* HERO SECTION */
+.about-hero {
+    padding: 120px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #111, #1a1a1a);
+}
+.about-title {
+    font-size: 52px;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(45deg, #ff6600, #ffcc00);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+.about-sub {
+    font-size: 20px;
+    margin-top: 15px;
+    color: #e5e5e5;
+}
+
+/* PERFORMANCE SECTION */
+.performance-section {
+    padding: 80px 20px;
+    background: #0d0d0d;
+    text-align: center;
+}
+.performance-container {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+.progress-circle {
+    position: relative;
+    width: 160px;
+    height: 220px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+.progress-circle.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.progress-circle svg {
+    width: 160px;
+    height: 160px;
+    transform: rotate(-90deg);
+}
+.progress-circle circle {
+    fill: none;
+    stroke-width: 15;
+    stroke-linecap: round;
+}
+.progress-circle .bg {
+    stroke: #222;
+}
+.progress-circle .progress {
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440;
+    transition: stroke-dashoffset 1s linear;
+}
+.progress-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    font-weight: 600;
+    background: linear-gradient(45deg, #ff6600, #ffcc00);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+.progress-text {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffcc00;
+}
+.progress-rating {
+    font-size: 16px;
+    margin-top: 5px;
+    color: #ffcc00;
+}
+.progress-desc {
+    font-size: 14px;
+    margin-top: 5px;
+    color: #e5e5e5;
+}
+
+/* CTA SECTION */
+.cta-section {
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #1a1a1a, #0b0b0b);
+}
+.cta-btn {
+    padding: 16px 40px;
+    background: linear-gradient(45deg, #ff6600, #ffcc00, #ff9900, #ffcc00);
+    background-size: 300% 300%;
+    color: #000;
+    font-weight: 700;
+    font-size: 22px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(255, 204, 0, 0.4);
+    animation: gradientAnimation 3s ease infinite;
+}
+.cta-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(255, 204, 0, 0.6);
+}
+
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* REVIEWS HEADING */
+.heading-container {
+    text-align: center;
+    margin: 50px 0;
+    position: relative;
+}
+.gradient-effect-text {
+    position: relative;
+    display: inline-block;
+    color: white;
+    font-size: 36px;
+    font-weight: 700;
+    overflow: hidden;
+}
+.gradient-effect-text::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255,204,0,0.3), rgba(255,102,0,0.7), rgba(255,204,0,0.3));
+    animation: slide-overlay 2.5s linear infinite;
+}
+@keyframes slide-overlay {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+.scroll-down-arrow {
+    font-size: 48px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff6600, #ffcc00);
+    -webkit-background-clip: text;
+    color: transparent;
+    display: block;
+    margin: 20px auto;
+    width: fit-content;
+    animation: bounce 2s infinite;
+}
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(10px); }
+    60% { transform: translateY(5px); }
+}
+
+/* MOBILE FIXES */
+@media (max-width: 576px) {
+  .about-title {
+      font-size: 34px;
+  }
+  .progress-circle {
+      width: 130px;
+      height: 190px;
+  }
+}
+/* TESTIMONIAL SECTION */
+.testimonial-section {
+    padding: 80px 20px;
+    background: #0c0c0c;
+}
+
+.testimonial-card {
+    background: #141414;
+    border: 1px solid rgba(255, 204, 0, 0.15);
+    padding: 25px;
+    border-radius: 12px;
+    transition: 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 204, 0, 0.4);
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.15);
+}
+
+.testimonial-stars {
+    font-size: 22px;
+    background: linear-gradient(45deg, #ff6600, #ffcc00);
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
+}
+
+.testimonial-text {
+    color: #e5e5e5;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.testimonial-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.testimonial-user img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid #ffcc00;
+}
+
+.testimonial-user h5 {
+    margin: 0;
+    font-size: 18px;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.testimonial-user span {
+    font-size: 14px;
+    color: #ffcc00;
+}
+/* CONTACT CTA SECTION */
+.contact-cta-section {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #1a1a1a, #0b0b0b);
+    text-align: center;
+    border-top: 1px solid rgba(255, 204, 0, 0.1);
+}
+
+.cta-heading {
+    font-size: 42px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #ff6600, #ffcc00);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.cta-subtext {
+    font-size: 18px;
+    color: #e5e5e5;
+    margin-bottom: 40px;
+}
+
+.cta-contact-btn {
+    padding: 18px 45px;
+    background: linear-gradient(45deg, #ff6600, #ffcc00, #ff9900, #ffcc00);
+    background-size: 300% 300%;
+    color: black;
+    font-size: 22px;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(255, 204, 0, 0.4);
+    transition: 0.4s ease;
+    animation: gradientAnimation 3s ease infinite;
+}
+
+.cta-contact-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(255, 204, 0, 0.6);
+}
+
+/* Gradient animation */
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+/* Scrollbar Track (background) */
+::-webkit-scrollbar {
+    width: 12px; /* scrollbar width */
+}
+
+/* Scrollbar Track */
+::-webkit-scrollbar-track {
+    background: #0b0b0b; /* section background color */
+    border-radius: 10px;
+}
+
+/* Scrollbar Thumb (the draggable part) */
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ff6600, #ffcc00); /* yellow-orange gradient */
+}
+
+/* Scrollbar Thumb hover */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ffcc00, #ff6600);
+}
+.stats-loader-section {
+    padding: 60px 20px;
+    background: #0b0b0b;
+    text-align: center;
+}
+
+.stats-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.stats-box {
+    text-align: center;
+    width: 220px;
+}
+
+.loader-box {
+    width: 120px;
+    height: 120px;
+    margin: auto;
+    background: linear-gradient(135deg, #ff6600, #ffcc00);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0 0 15px rgba(255,165,0,0.4);
+}
+
+.loader-number {
+    font-size: 38px;
+    font-weight: 800;
+    color: #000;
+    line-height: 1;
+}
+
+.plus-sign {
+    font-size: 32px;
+    font-weight: 900;
+    color: #000;
+    opacity: 0;
+    transition: 0.4s ease;
+}
+
+.loader-text {
+    margin-top: 15px;
+    font-size: 17px;
+    color: #ffcc00;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .stats-row {
+        gap: 35px;
+    }
+}
+
+@media (max-width: 576px) {
+    .stats-box {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <div class="logo-icon">A</div>
+            <span>Axentive Groups</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active-page" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="about-hero">
+    <h1 class="about-title">About Axentive Groups;</h1>
+    <p class="about-sub">We deliver top-quality designs and development solutions with complete customer satisfaction.</p>
+</section>
+
+<!-- PERFORMANCE SECTION -->
+<section class="performance-section">
+  <div class="performance-container">
+
+    <div class="progress-circle" data-label="Design" data-value="93" data-rating="★ ★ ★ ★ ☆" data-desc="Creative UI/UX design for modern interfaces.">
+      <svg>
+        <defs>
+          <linearGradient id="grad-design" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff6600" />
+            <stop offset="100%" stop-color="#ffcc00" />
+          </linearGradient>
+        </defs>
+        <circle class="bg" cx="80" cy="80" r="70"></circle>
+        <circle class="progress" cx="80" cy="80" r="70" stroke="url(#grad-design)"></circle>
+      </svg>
+      <div class="progress-value">0%</div>
+      <div class="progress-text"></div>
+      <div class="progress-rating"></div>
+      <div class="progress-desc"></div>
+    </div>
+
+    <div class="progress-circle" data-label="Development" data-value="97" data-rating="★ ★ ★ ★ ★" data-desc="Fast & efficient development with clean code.">
+      <svg>
+        <defs>
+          <linearGradient id="grad-dev" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff6600" />
+            <stop offset="100%" stop-color="#ffcc00" />
+          </linearGradient>
+        </defs>
+        <circle class="bg" cx="80" cy="80" r="70"></circle>
+        <circle class="progress" cx="80" cy="80" r="70" stroke="url(#grad-dev)"></circle>
+      </svg>
+      <div class="progress-value">0%</div>
+      <div class="progress-text"></div>
+      <div class="progress-rating"></div>
+      <div class="progress-desc"></div>
+    </div>
+
+    <div class="progress-circle" data-label="Support" data-value="100" data-rating="★ ★ ★ ★ ★" data-desc="Reliable support to solve client queries anytime.">
+      <svg>
+        <defs>
+          <linearGradient id="grad-support" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff6600" />
+            <stop offset="100%" stop-color="#ffcc00" />
+          </linearGradient>
+        </defs>
+        <circle class="bg" cx="80" cy="80" r="70"></circle>
+        <circle class="progress" cx="80" cy="80" r="70" stroke="url(#grad-support)"></circle>
+      </svg>
+      <div class="progress-value">0%</div>
+      <div class="progress-text"></div>
+      <div class="progress-rating"></div>
+      <div class="progress-desc"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- REVIEWS SECTION -->
+<section class="reviews-section">
+    <div class="heading-container">
+        <h2 class="gradient-effect-text">Reviews and Testimonial</h2>
+        <div class="scroll-down-arrow">&#8595;</div>
+    </div>
+</section>
+<!-- TESTIMONIALS SECTION -->
+<section class="testimonial-section">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- Testimonial 1 -->
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        “Axentive Groups delivered my project with outstanding quality. Their design sense is modern and clean.”
+                    </p>
+                    <div class="testimonial-user">
+                        <img src="https://i.pravatar.cc/80?img=31" alt="User">
+                        <div>
+                            <h5>Sarah Khan</h5>
+                            <span>Business Owner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        “Development speed and code quality both were excellent. Highly recommended for startups.”
+                    </p>
+                    <div class="testimonial-user">
+                        <img src="https://i.pravatar.cc/80?img=12" alt="User">
+                        <div>
+                            <h5>Ali Raza</h5>
+                            <span>Software Engineer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        “Very professional support team. They helped me whenever I needed. Five stars from my side!”
+                    </p>
+                    <div class="testimonial-user">
+                        <img src="https://i.pravatar.cc/80?img=45" alt="User">
+                        <div>
+                            <h5>Wareesha Hadi</h5>
+                            <span>Entrepreneur-Zaidi Ventures</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 4 -->
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        “Axentive Groups ne meri eCommerce website ko next level quality ke sath deliver kiya. Design bohot hi premium tha!”
+                    </p>
+                    <div class="testimonial-user">
+                        <img src="https://i.pravatar.cc/80?img=67" alt="User">
+                        <div>
+                            <h5>Hassan Ahmed</h5>
+                            <span>Digital Product Seller – Karachi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 5 -->
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        “Bohot professional dealing aur fast delivery. Inke development skills truly next-level hain. Highly recommended!”
+                    </p>
+                    <div class="testimonial-user">
+                        <img src="https://photosweek.in/wp-content/uploads/Beautiful-Girls-Dp-2.jpg" alt="User">
+                        <div>
+                            <h5>Mahnoor Fatima</h5>
+                            <span>Student – Lahore</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 6 -->
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        “Support team ne har step par guide kiya. Meri website ko given time se pehle deliver kiya aur quality superb thi!”
+                    </p>
+                    <div class="testimonial-user">
+                        <img src="https://photodpshare.com/wp-content/uploads/2025/09/minimal-boys-dp.webp" alt="User">
+                        <div>
+                            <h5>Umer Iqbal</h5>
+                            <span>Freelancer – Islamabad</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<section class="stats-loader-section">
+    <div class="stats-row">
+
+        <!-- Loader 1 -->
+        <div class="stats-box">
+            <div class="loader-box" data-target="999">
+                <div class="loader-number">0</div>
+                <div class="plus-sign">+</div>
+            </div>
+            <p class="loader-text">Total Delivered Projects within 3 months.</p>
+        </div>
+
+        <!-- Loader 2 -->
+        <div class="stats-box">
+            <div class="loader-box" data-target="500">
+                <div class="loader-number">0</div>
+                <div class="plus-sign">+</div>
+            </div>
+            <p class="loader-text">5 Star rating with positive and real compliments.</p>
+        </div>
+
+        <!-- Loader 3 -->
+        <div class="stats-box">
+            <div class="loader-box" data-target="50">
+                <div class="loader-number">0</div>
+                <div class="plus-sign">+</div>
+            </div>
+            <p class="loader-text">Current UI/UX and Development Projects.</p>
+        </div>
+
+    </div>
+</section>
+
+<script>
+function startCounters() {
+    const loaders = document.querySelectorAll(".loader-box");
+
+    loaders.forEach(box => {
+        let target = parseInt(box.dataset.target);
+        let num = box.querySelector(".loader-number");
+        let plus = box.querySelector(".plus-sign");
+        let value = 0;
+
+        let speed = Math.max(1, Math.floor(target / 100)); // ensures last loader works
+
+        let interval = setInterval(() => {
+            value += speed;
+
+            if (value >= target) {
+                value = target;
+                plus.style.opacity = "1"; // show +
+                clearInterval(interval);
+            }
+
+            num.textContent = value;
+        }, 20);
+    });
+}
+
+let started = false;
+window.addEventListener("scroll", () => {
+    const section = document.querySelector(".stats-loader-section");
+    const position = section.getBoundingClientRect().top;
+
+    if (position < window.innerHeight - 120 && !started) {
+        started = true;
+        startCounters();
+    }
+});
+</script>
+
+<!-- CONTACT CTA SECTION -->
+<section class="contact-cta-section">
+    <div class="container text-center">
+
+        <h2 class="cta-heading">
+            Ready to Build Something Amazing?
+        </h2>
+
+        <p class="cta-subtext">
+            Let’s collaborate and bring your ideas to life with premium design & development.
+        </p>
+
+        <a href="contact.html" class="cta-contact-btn">
+            Contact Us
+        </a><br><br><br><br>
+        <footer>
+            <div><p>© 2025 Axentive Groups. All Rights Reserved.</p>
+    </div>
+</footer>
+
+    </div>
+</section>
+
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Navbar scroll effect
+window.addEventListener("scroll", function () {
+    const navbar = document.querySelector(".navbar");
+    if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
+    }
+});
+
+// Progress circles animation
+document.addEventListener("DOMContentLoaded", () => {
+  const circles = document.querySelectorAll(".progress-circle");
+  const circumference = 2 * Math.PI * 70;
+
+  circles.forEach(circle => {
+    const progress = circle.querySelector(".progress");
+    const valueElem = circle.querySelector(".progress-value");
+    const textElem = circle.querySelector(".progress-text");
+    const ratingElem = circle.querySelector(".progress-rating");
+    const descElem = circle.querySelector(".progress-desc");
+
+    const target = circle.dataset.value;
+    const label = circle.dataset.label;
+    const rating = circle.dataset.rating;
+    const desc = circle.dataset.desc;
+
+    textElem.textContent = label;
+    ratingElem.textContent = rating;
+    descElem.textContent = desc;
+
+    progress.style.strokeDasharray = circumference;
+    progress.style.strokeDashoffset = circumference;
+
+    function animate() {
+      let value = 0;
+      const interval = setInterval(() => {
+        value++;
+        valueElem.textContent = value + "%";
+        progress.style.strokeDashoffset = circumference - (value / 100) * circumference;
+        if (value >= target) clearInterval(interval);
+      }, 20);
+    }
+
+    function checkScroll() {
+      const rect = circle.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 50 && !circle.classList.contains("show")) {
+        circle.classList.add("show");
+        animate();
+      }
+    }
+
+    window.addEventListener("scroll", checkScroll);
+    window.addEventListener("load", checkScroll);
+  });
+});
+</script>
+
+</body>
+</html>
+

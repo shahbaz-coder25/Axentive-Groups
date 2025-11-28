@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact – Axentive Groups</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body{font-family:'Poppins',sans-serif;background:#0b0b0b;color:#fff;margin:0;}
+.navbar{background:#0d0d0d;padding:18px 30px;position:sticky;top:0;z-index:1000;}
+.nav-link{color:white!important;position:relative;}
+.nav-link:hover{color:#ffcc00!important;}
+.active-page{color:#ffcc00!important;}
+.contact-hero{text-align:center;padding:120px 20px;background:linear-gradient(135deg,#111,#1a1a1a);}
+.contact-title{font-size:52px;font-family:'Montserrat',sans-serif;background:linear-gradient(45deg,#ff6600,#ffcc00);-webkit-background-clip:text;color:transparent;}
+.contact-sub{color:#ddd;font-size:20px;margin-top:10px;}
+.section-heading{text-align:center;margin:60px auto 30px auto;font-size:36px;font-weight:700;position:relative;display:block;width:100%;}
+.contact-section{padding:50px 20px;}
+.contact-box{background:#111;border-radius:12px;padding:30px;border:1px solid rgba(255,204,0,0.15);box-shadow:0 0 15px rgba(255,204,0,0.1);}
+.submit-btn{background:linear-gradient(45deg,#ff6600,#ffcc00,#ff9900,#ffcc00);background-size:300% 300%;padding:14px 40px;border:none;color:black;font-size:18px;font-weight:700;border-radius:50px;cursor:pointer;}
+.submit-btn:hover{transform:scale(1.08);box-shadow:0 0 20px rgba(255,204,0,0.5);}
+.req-box{background:#141414;padding:20px;border-radius:10px;border-left:4px solid #ffcc00;margin-bottom:20px;}
+.req-box h5{color:#ffcc00;margin-bottom:10px;font-weight:600;}
+.req-box ul{margin:0;padding-left:18px;}
+.req-box li{color:#ddd;margin-bottom:6px;}
+input,textarea,select{background:#1a1a1a !important;border:1px solid #333 !important;color:#fff !important;}
+input:focus,textarea:focus,select:focus{border-color:#ffcc00 !important;box-shadow:0 0 10px rgba(255,204,0,0.4) !important;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+<div class="container-fluid">
+<a class="navbar-brand d-flex align-items-center" href="index.html"><div class="logo-icon">A</div><span>Axentive Groups</span></a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+<li class="nav-item"><a class="nav-link active-page" href="contact.html">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="contact-hero">
+<h1 class="contact-title">Contact & Apply</h1>
+<p class="contact-sub">Whether you're a client or want to work with us — everything starts here.</p>
+</section>
+
+<!-- CLIENT PROJECT FORM -->
+<section class="contact-section">
+<h2 class="section-heading">Client Project Contact</h2>
+<div class="container">
+<div class="contact-box">
+<form action="https://formsubmit.co/axentivegroups@gmail.com" method="POST">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://tumhariwebsite.com/contact.html">
+<input type="hidden" name="_subject" value="New Client Project Request">
+<div class="row g-4">
+<div class="col-md-6">
+<label>Name</label>
+<input type="text" name="client_name" class="form-control" placeholder="Enter your name" required>
+</div>
+<div class="col-md-6">
+<label>Email</label>
+<input type="email" name="client_email" class="form-control" placeholder="Enter your email" required>
+</div>
+<div class="col-md-12">
+<label>Project Type</label>
+<select class="form-select" name="project_type" required>
+<option selected disabled>Select a project</option>
+<option>Website</option>
+<option>UI/UX Design</option>
+<option>Branding</option>
+<option>Custom Software</option>
+<option>E-Commerce</option>
+</select>
+</div>
+<div class="col-md-12">
+<label>Your Message</label>
+<textarea class="form-control" rows="4" name="client_message" placeholder="Describe your project" required></textarea>
+</div>
+<div class="col-md-12 text-center">
+<button class="submit-btn" type="submit">Submit Project Request</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<!-- PROJECT HUNTER FORM -->
+<section class="contact-section">
+<h2 class="section-heading">Apply as a Project Hunter</h2>
+<div class="container">
+<div class="contact-box">
+<div class="req-box">
+<h5>Requirements:</h5>
+<ul>
+<li>Strong communication skills.</li>
+<li>Ability to find projects from clients.</li>
+<li>Basic understanding of our services.</li>
+<li>Follow-up skills with professionalism.</li>
+<li>If Fresher, free training also provided.</li>
+</ul>
+</div>
+<form action="https://formsubmit.co/axentivegroups@gmail.com" method="POST">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://tumhariwebsite.com/contact.html">
+<input type="hidden" name="_subject" value="Project Hunter Application">
+<div class="row g-4">
+<div class="col-md-6">
+<label>Your Name</label>
+<input type="text" name="hunter_name" class="form-control" required>
+</div>
+<div class="col-md-6">
+<label>Phone Number</label>
+<input type="text" name="hunter_phone" class="form-control" required>
+</div>
+<div class="col-md-12">
+<label>Your Experience</label>
+<textarea class="form-control" rows="3" name="hunter_experience" required></textarea>
+</div>
+<div class="col-md-12 text-center">
+<button class="submit-btn" type="submit">Apply as Hunter</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<!-- WEB DEVELOPER FORM -->
+<section class="contact-section">
+<h2 class="section-heading">Apply as Web Developer</h2>
+<div class="container">
+<div class="contact-box">
+<div class="req-box">
+<h5>Requirements:</h5>
+<ul>
+<li>Strong HTML, CSS, JS skills.</li>
+<li>Experience with WordPress / Shopify (optional).</li>
+<li>Clean code writing.</li>
+<li>Minimum 2 completed projects to show as portfolio.</li>
+</ul>
+</div>
+<form action="https://formsubmit.co/axentivegroups@gmail.com" method="POST">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://tumhariwebsite.com/contact.html">
+<input type="hidden" name="_subject" value="Web Developer Application">
+<div class="row g-4">
+<div class="col-md-6">
+<label>Name</label>
+<input type="text" name="dev_name" class="form-control" required>
+</div>
+<div class="col-md-6">
+<label>Portfolio Link</label>
+<input type="url" name="dev_portfolio" class="form-control" required>
+</div>
+<div class="col-md-12">
+<label>Skills</label>
+<textarea class="form-control" rows="3" name="dev_skills" required></textarea>
+</div>
+<div class="col-md-12 text-center">
+<button class="submit-btn" type="submit">Apply as Developer</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<!-- UI/UX DESIGNER FORM -->
+<section class="contact-section">
+<h2 class="section-heading">Apply as UI/UX Designer</h2>
+<div class="container">
+<div class="contact-box">
+<div class="req-box">
+<h5>Requirements:</h5>
+<ul>
+<li>Strong portfolio (Figma preferred).</li>
+<li>Understanding of modern UI trends.</li>
+<li>Wireframes + Prototypes.</li>
+<li>Creative & detail-oriented mindset.</li>
+</ul>
+</div>
+<form action="https://formsubmit.co/axentivegroups@gmail.com" method="POST">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://tumhariwebsite.com/contact.html">
+<input type="hidden" name="_subject" value="UI/UX Designer Application">
+<div class="row g-4">
+<div class="col-md-6">
+<label>Name</label>
+<input type="text" name="designer_name" class="form-control" required>
+</div>
+<div class="col-md-6">
+<label>Portfolio Link</label>
+<input type="url" name="designer_portfolio" class="form-control" required>
+</div>
+<div class="col-md-12">
+<label>Experience</label>
+<textarea class="form-control" rows="3" name="designer_experience" required></textarea>
+</div>
+<div class="col-md-12 text-center">
+<button class="submit-btn" type="submit">Apply as UI/UX Designer</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+</body>
+</html>
